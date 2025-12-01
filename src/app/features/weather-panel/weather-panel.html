@@ -1,0 +1,23 @@
+<div class="panel-container">
+  <h3>Weather Details</h3>
+
+  <div *ngIf="loading">Loading weather...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="weather">
+    <h4>Current Weather</h4>
+    <p><strong>Temperature:</strong> {{ weather.current.temperature }} °C</p>
+    <p><strong>Wind Speed:</strong> {{ weather.current.windSpeed }} m/s</p>
+    <p><strong>Wind Direction:</strong> {{ weather.current.windDirection }}°</p>
+
+    <h4>Location</h4>
+    <p><strong>Latitude:</strong> {{ weather.location.lat }}</p>
+    <p><strong>Longitude:</strong> {{ weather.location.lon }}</p>
+    <p><strong>Elevation:</strong> {{ weather.location.elevation }} m</p>
+  </div>
+
+  <div class="panel-actions">
+    <button pButton label="Add to Favorites" (click)="toggleFavorite()"></button>
+    <button pButton label="Save to History" (click)="saveToHistory()"></button>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+.chat-btn {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  z-index: 9999;
+}
+
+.chat-window {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 330px;
+  height: 450px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.chat-header {
+  background: #007bff;
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background: #f6f6f6;
+}
+
+.msg {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.msg.user {
+  background: #d1eefc;
+  margin-left: auto;
+}
+
+.msg.bot {
+  background: #ececec;
+  margin-right: auto;
+}
+
+.chat-input {
+  padding: 10px;
+  display: flex;
+  gap: 8px;
+  background: white;
+  border-top: 1px solid #ddd;
+}
+
+.chart {
+  width: 260px;
+  height: 200px;
+}

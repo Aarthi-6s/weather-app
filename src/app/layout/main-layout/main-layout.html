@@ -1,0 +1,38 @@
+<p-menubar>
+  <button 
+    pButton 
+    label="Menu" 
+    icon="pi pi-bars" 
+    (click)="openDrawer()">
+  </button>
+</p-menubar>
+
+<p-drawer [(visible)]="drawerVisible" position="left">
+  <h3>Navigation</h3>
+
+  <div class="menu-column">
+    <button 
+      pButton 
+      label="Weather" 
+      data-testid="menu-weather"
+      (click)="navigate('/weather')">
+    </button>
+
+    <button 
+      pButton 
+      label="Favorites" 
+      data-testid="menu-favorites"
+      (click)="navigate('/favorites')">
+    </button>
+
+    <button 
+      pButton 
+      label="History"   
+      data-testid="menu-history"
+      (click)="navigate('/history')">
+    </button>
+  </div>
+</p-drawer>
+<app-chatbot></app-chatbot>
+
+<router-outlet></router-outlet>

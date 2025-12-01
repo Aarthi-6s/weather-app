@@ -1,0 +1,56 @@
+<!-- Floating Chat Button -->
+<button 
+  pButton 
+  icon="pi pi-comments" 
+  class="chat-btn"
+  (click)="toggleChat()">
+</button>
+
+<!-- Chat Popup -->
+<div class="chat-window" *ngIf="open">
+
+  <div class="chat-header">
+    Weather Chatbot
+    <button class="close-btn" (click)="toggleChat()">✖</button>
+  </div>
+
+  <div class="chat-body" #scrollContainer>
+
+    <div *ngFor="let msg of messages">
+
+      <!-- USER -->
+      <div class="msg user" *ngIf="msg.sender === 'user'">
+        {{ msg.text }}
+      </div>
+
+      <!-- BOT TEXT -->
+      <div class="msg bot" *ngIf="msg.type === 'text' && msg.sender === 'bot'">
+        {{ msg.text }}
+      </div>
+
+      <!-- BOT CHART FAVORITES -->
+      <div class="msg bot" *ngIf="msg.type === 'favorites-chart'">
+        <div id="favoritesChart" class="chart"></div>
+      </div>
+
+      <!-- BOT CHART HISTORY -->
+      <div class="msg bot" *ngIf="msg.type === 'history-chart'">
+        <div id="historyChart" class="chart"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="chat-input">
+    <input 
+      type="text" 
+      pInputText 
+      placeholder="Ask something..."
+      [(ngModel)]="input" 
+      (keydown.enter)="sendMessage()"/>
+
+    <button pButton icon="pi pi-send" (click)="sendMessage()"></button>
+  </div>
+
+</div>

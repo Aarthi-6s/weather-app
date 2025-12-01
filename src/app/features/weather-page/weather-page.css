@@ -1,0 +1,19 @@
+.page-content {
+  display: flex;
+  height: 100%;
+}
+
+/* Left: Map takes 70% */
+app-map {
+  flex: 2;
+}
+
+/* Right: Weather panel takes 30% */
+app-weather-panel {
+  flex: 1;
+  max-width: 400px;
+  border-left: 2px solid #ddd;
+  padding: 10px;
+  background: #fafafa;
+  overflow-y: auto;
+}

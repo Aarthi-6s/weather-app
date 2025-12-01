@@ -1,0 +1,20 @@
+<div class="history-page">
+  <h2>History</h2>
+  <button pButton label="Clear" class="p-button-danger p-mb-2" (click)="clear()"></button>
+
+  <div *ngIf="items.length === 0">No history yet.</div>
+
+  <div class="history-list">
+    <div *ngFor="let h of items">
+      <p-card>
+        <ng-template pTemplate="title">{{ h.lat }}, {{ h.lon }}</ng-template>
+        <ng-template pTemplate="content">
+          <div><small>{{ h.timestamp | date:'short' }}</small></div>
+          <div *ngIf="h.weatherSnapshot">
+            <div>Temp: {{ h.weatherSnapshot.current?.temperature }} °C</div>
+          </div>
+        </ng-template>
+      </p-card>
+    </div>
+  </div>
+</div>

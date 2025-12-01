@@ -1,0 +1,14 @@
+.layout {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+}
+
+app-map {
+  flex: 2;
+}
+
+app-weather-panel {
+  flex: 1;
+  border-left: 1px solid #ccc;
+}

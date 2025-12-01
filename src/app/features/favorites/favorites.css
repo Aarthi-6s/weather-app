@@ -1,0 +1,43 @@
+/* Center all content and use a light background */
+.favorites-page {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	min-height: 100vh;
+	background: #f5f7fa;
+	padding: 2rem 0;
+}
+
+.favorites-page h2 {
+	margin-bottom: 2rem;
+	text-align: center;
+}
+
+.fav-list {
+	width: 100%;
+	max-width: 800px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+}
+
+/* Style each favorite card for larger width and relative positioning */
+p-card {
+	width: 100%;
+	min-width: 350px;
+	position: relative;
+}
+
+.actions {
+	position: absolute;
+	right: 1rem;
+	bottom: 1rem;
+}
+
+.error {
+	color: #d32f2f;
+	text-align: center;
+	margin-bottom: 1rem;
+}

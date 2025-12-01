@@ -1,0 +1,27 @@
+<div class="favorites-page">
+  <h2>Favorites</h2>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && favorites.length === 0">
+    No favorites yet. Click "☆ Add to Favorites" on the weather panel to add.
+  </div>
+
+  <div class="fav-list">
+    <p-card *ngFor="let f of favorites" styleClass="p-mb-2">
+      <ng-template pTemplate="title">
+        {{ f.label || (f.lat + ', ' + f.lon) }}
+      </ng-template>
+      <ng-template pTemplate="content">
+        <div><small>Saved: {{ f.savedAt | date:'medium' }}</small></div>
+        <div *ngIf="f.snapshot">
+          <div>Temp: {{ f.snapshot.temperature }} °C</div>
+        </div>
+        <div class="actions">
+          <button pButton label="Delete" class="p-button-danger" (click)="remove(f.id)"></button>
+        </div>
+      </ng-template>
+    </p-card>
+  </div>
+</div>

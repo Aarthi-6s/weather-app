@@ -1,0 +1,25 @@
+/* Position the action buttons at the bottom right of the panel */
+.panel-actions {
+  position: absolute;
+  bottom: 5rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+.panel-container {
+  position: relative;
+}
+.panel-container {
+  padding: 1rem;
+  background: #f8f9fa;
+  height: 100%;
+  overflow-y: auto;
+  border-left: 1px solid #ddd;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+}
