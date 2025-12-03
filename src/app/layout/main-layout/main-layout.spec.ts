@@ -1,18 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { MainLayout } from './main-layout';
+import { MainLayoutComponent } from './main-layout';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('MainLayout', () => {
-  let component: MainLayout;
-  let fixture: ComponentFixture<MainLayout>;
+  let component: MainLayoutComponent;
+  let fixture: ComponentFixture<MainLayoutComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MainLayout]
-    })
-    .compileComponents();
+      imports: [
+        MainLayoutComponent,
+        HttpClientTestingModule // <-- add this
+      ]
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(MainLayout);
+    fixture = TestBed.createComponent(MainLayoutComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
